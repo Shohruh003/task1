@@ -1,16 +1,44 @@
-# React + Vite
+# Infinite Scroll News Feed
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ushbu loyiha **React** yordamida ishlab chiqilgan **Infinite Scroll News Feed** komponentidir.  
+Ma’lumotlar backend’dan bosqichma-bosqich yuklanadi va foydalanuvchi sahifaning oxiriga yetganda avtomatik tarzda keyingi ma’lumotlar olinadi.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📌 Asosiy imkoniyatlar
 
-## React Compiler
+- Ma’lumotlar **20 tadan bo‘lib** yuklanadi
+- Sahifaning oxiriga yetilganda **avtomatik yuklash**
+- **Takroriy so‘rovlarning oldini olish**
+- Quyidagi holatlar to‘liq boshqariladi:
+  - Yuklanish (loading)
+  - Xatolik (error)
+  - Ma’lumotlar tugashi (end of list)
+- Katta ro‘yxatlar uchun **optimallashtirilgan**
+- Toza va kengaytiriladigan arxitektura
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🧠 Arxitektura qarorlari
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Ma’lumotlarni yuklash logikasi `useInfinitePosts` custom hook’ga ajratildi  
+  → Bu UI va business logic’ni ajratish uchun qilindi
+
+- API bilan ishlash `services/postsApi.js` fayliga chiqarildi  
+  → Keyinchalik API almashsa yoki kengaysa oson bo‘lishi uchun
+
+- `IntersectionObserver` ishlatildi  
+  → `scroll` event’ga qaraganda samaraliroq va performance yaxshiroq
+
+- `loading` va `hasMore` flaglari orqali duplicate requestlar oldi olindi
+
+---
+
+## ⚡ Performance optimizatsiyasi
+
+- Faqat oxirgi element kuzatiladi
+- Keraksiz re-renderlar yo‘q
+- Scroll event ishlatilmagan
+- Katta ro‘yxatlar uchun tayyor arxitektura
+
+
